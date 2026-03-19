@@ -1,0 +1,224 @@
+{
+  "hero": {
+    "headingLine1": "ARCHITECTING",
+    "headingLine2": "DIGITAL",
+    "headingLine3": "SYSTEMS.",
+    "subtitle": "Full Stack Developer",
+    "role": "Systems Engineer",
+    "description": "I build high-performance web environments. From deep-level server configuration (Nginx, Docker) to front-end experiences that actually convert. My code isn't just \"functional\"—it's an asset.",
+    "stats": [
+      {
+        "label": "Core Stack",
+        "value": "NODE / REACT "
+      },
+      {
+        "label": "Cloud",
+        "value": "AWS / DOCKER"
+      },
+      {
+        "label": "Performance",
+        "value": "99+ LIGHTHOUSE"
+      },
+      {
+        "label": "UI/UX",
+        "value": "FRAMER / FIGMA"
+      }
+    ],
+    "ctaPrimary": "View My Work",
+    "ctaSecondary": "Contact Me",
+    "ctaPrimaryLink": "#projects",
+    "ctaSecondaryLink": "#contact",
+    "image": "/santosh.jpg",
+    "socialLinks": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com",
+        "icon": "github"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://linkedin.com",
+        "icon": "linkedin"
+      },
+      {
+        "name": "Twitter",
+        "url": "https://twitter.com",
+        "icon": "twitter"
+      }
+    ]
+  },
+  "about": {
+    "title": "THE ARCHITECT",
+    "heading": "Santosh Timalsina is a Full Stack Developer specialized in the entire digital lifecycle—from the raw server metal to the final pixel of UI.",
+    "bio": "I bridge the gap between high-level business requirements and low-level technical execution. Whether it is configuring a Linux environment, building a custom WordPress CMS, or scaling Node.js APIs, I deliver software that is as reliable as it is beautiful.",
+    "image": "/santosh.jpg",
+    "expertise": [
+      {
+        "title": "INFRASTRUCTURE",
+        "desc": "Server Config, Nginx, Docker, AWS, Security Protocols."
+      },
+      {
+        "title": "DEVELOPMENT",
+        "desc": "Full Stack Architect. Node.js, Python, React, Next.js."
+      },
+      {
+        "title": "CMS SOLUTIONS",
+        "desc": "Expert WordPress, Custom Themes, Headless Architectures."
+      },
+      {
+        "title": "INTERFACE",
+        "desc": "Pixel-perfect UI, Fluid Motion, User-Centric Logic."
+      }
+    ],
+    "stats": [
+      {
+        "value": "03",
+        "label": "1YEARS IN STACK"
+      },
+      {
+        "value": "24",
+        "label": "1SYSTEMS DEPLOYED"
+      },
+      {
+        "value": "12",
+        "label": "1GLOBAL CLIENTS"
+      },
+      {
+        "value": "99",
+        "label": "1UPTIME FOCUS"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "READY TO SCALE?",
+    "description": "Currently accepting new projects for 2026. Whether it is a server-side overhaul or a high-fidelity frontend, let's build something exceptional.",
+    "email": "timalsinasantosh19@gmail.com",
+    "location": "KATHMANDU,NEPAL",
+    "socialLinks": [
+      {
+        "name": "GITHUB",
+        "url": "https://github.com",
+        "icon": "github"
+      },
+      {
+        "name": "LINKEDIN",
+        "url": "https://linkedin.com",
+        "icon": "linkedin"
+      },
+      {
+        "name": "TWITTER",
+        "url": "https://twitter.com",
+        "icon": "twitter"
+      }
+    ],
+    "copyright": "© 2026 Santosh Timalsina"
+  },
+  "projects": [
+    {
+      "id": "2",
+      "title": "POS System",
+      "category": "Architecture & Data",
+      "description": "Analytics dashboard with real-time data visualization, user management, and reporting tools.",
+      "tech": [
+        "React",
+        "D3.js",
+        "Node.js",
+        "MongoDB"
+      ],
+      "link": "#",
+      "featured": true,
+      "image": ""
+    },
+    {
+      "id": "3",
+      "title": "Invoice Management System",
+      "category": "CMS & Performance",
+      "description": "Tool that helps developers create beautiful portfolio websites with customizable themes.",
+      "tech": [
+        "Next.js",
+        "Tailwind CSS",
+        "Prisma"
+      ],
+      "link": "#",
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "4",
+      "title": "Complaint Management System",
+      "category": "Full Stack Systems",
+      "description": "Collaborative project management tool with real-time updates and team workspaces.",
+      "tech": [
+        "React",
+        "Firebase",
+        "Redux"
+      ],
+      "link": "#",
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "5",
+      "title": "Weather Application",
+      "category": "Frontend Development",
+      "description": "Beautiful weather app with location-based forecasts and interactive maps.",
+      "tech": [
+        "React",
+        "OpenWeather API",
+        "Leaflet"
+      ],
+      "link": "#https://github.com/santosh-timalsina/Weather-Application",
+      "featured": false,
+      "image": ""
+    }
+  ],
+  "footer": {
+    "headingLine1": "TURNING",
+    "headingLine2": "COMPLEX IDEAS",
+    "headingLine3": "INTO REALITY",
+    "availabilityText": "Available for Worldwide",
+    "availabilitySubtext": "Remote & Freelance",
+    "navLinks": [
+      {
+        "name": "About",
+        "href": "#about",
+        "desc": "The Architect"
+      },
+      {
+        "name": "Projects",
+        "href": "#projects",
+        "desc": "Selected Works"
+      },
+      {
+        "name": "Blog",
+        "href": "/blog",
+        "desc": "Insights & Thoughts"
+      },
+      {
+        "name": "Contact",
+        "href": "#contact",
+        "desc": "Start Conversation"
+      }
+    ],
+    "socialLinks": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com",
+        "icon": "github"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://linkedin.com",
+        "icon": "linkedin"
+      },
+      {
+        "name": "Twitter",
+        "url": "https://twitter.com",
+        "icon": "twitter"
+      }
+    ],
+    "brandInitials": "ST",
+    "copyright": "© {year} Santosh Timalsina"
+  },
+  "messages": []
+}
