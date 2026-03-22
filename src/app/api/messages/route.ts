@@ -23,6 +23,23 @@ interface Message {
   read?: boolean;
 }
 
+// Safely get client IP from request headers
+function getClientIP(request: NextRequest): string {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+
+  if (forwardedFor) {
+    const firstIP = forwardedFor.split(",")[0]?.trim();
+    if (firstIP) return firstIP;
+  }
+
+  const realIP = request.headers.get("x-real-ip");
+  if (realIP?.trim()) {
+    return realIP.trim();
+  }
+
+  return "unknown";
+}
+
 // Read messages from file
 function readMessages(): Message[] {
   try {
@@ -60,16 +77,20 @@ function isValidAdminToken(token: string): boolean {
   } catch (error) {
     console.error("Error validating admin token:", error);
   }
+
   // Dev tokens
-  if (token === "admin-session-token" || token === "dev-admin-token-12345") return true;
+  if (token === "admin-session-token" || token === "dev-admin-token-12345") {
+    return true;
+  }
+
   return false;
 }
 
 // POST - Save new contact message (public)
 export async function POST(request: NextRequest) {
-  const clientIP = request.headers.get("x-forwarded-for") || request.ip || "unknown";
+  const clientIP = getClientIP(request);
   const rateLimit = checkRateLimit(`contact-${clientIP}`, 5, 60000); // 5/min per IP
-  
+
   if (!rateLimit.success) {
     return NextResponse.json(
       { error: "Too many requests. Please try again later." },
@@ -82,10 +103,13 @@ export async function POST(request: NextRequest) {
     const { name, email, message } = sanitizeObject(body);
 
     // Validation
-    const validation = validateInput({ name, email, message }, {
-      allowedFields: ["name", "email", "message"],
-      maxLength: 1000
-    });
+    const validation = validateInput(
+      { name, email, message },
+      {
+        allowedFields: ["name", "email", "message"],
+        maxLength: 1000,
+      }
+    );
 
     if (!validation.valid) {
       return NextResponse.json(
@@ -122,16 +146,16 @@ export async function POST(request: NextRequest) {
       email: email.trim(),
       message: message.trim(),
       createdAt: new Date().toISOString(),
-      read: false
+      read: false,
     };
 
     messages.unshift(newMessage); // Newest first
     writeMessages(messages);
 
     return NextResponse.json(
-      { 
-        success: true, 
-        message: "Message received! I'll respond within 24 hours." 
+      {
+        success: true,
+        message: "Message received! I'll respond within 24 hours.",
       },
       { headers: getSecurityHeaders() }
     );
@@ -146,68 +170,95 @@ export async function POST(request: NextRequest) {
 
 // GET - List all messages (admin only)
 export async function GET(request: NextRequest) {
-  const clientIP = request.headers.get("x-forwarded-for") || "unknown";
+  const clientIP = getClientIP(request);
   const rateLimit = checkRateLimit(`messages-get-${clientIP}`, 30, 60000);
-  
+
   if (!rateLimit.success) {
-    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    return NextResponse.json(
+      { error: "Too many requests" },
+      { status: 429, headers: getSecurityHeaders() }
+    );
   }
 
   try {
     const authHeader = request.headers.get("authorization");
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401, headers: getSecurityHeaders() }
+      );
     }
 
     const token = authHeader.replace("Bearer ", "");
     if (!isValidAdminToken(token)) {
-      return NextResponse.json({ error: "Invalid token" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Invalid token" },
+        { status: 401, headers: getSecurityHeaders() }
+      );
     }
 
-    const messages = readMessages().sort((a, b) => 
-      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    const messages = readMessages().sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
 
     return NextResponse.json({ messages }, { headers: getSecurityHeaders() });
   } catch (error) {
     console.error("Messages GET error:", error);
-    return NextResponse.json({ error: "Failed to fetch messages" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to fetch messages" },
+      { status: 500, headers: getSecurityHeaders() }
+    );
   }
 }
 
 // DELETE - Delete message (admin only)
 export async function DELETE(request: NextRequest) {
-  const clientIP = request.headers.get("x-forwarded-for") || "unknown";
+  const clientIP = getClientIP(request);
   const rateLimit = checkRateLimit(`messages-delete-${clientIP}`, 10, 60000);
-  
+
   if (!rateLimit.success) {
-    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    return NextResponse.json(
+      { error: "Too many requests" },
+      { status: 429, headers: getSecurityHeaders() }
+    );
   }
 
   try {
     const authHeader = request.headers.get("authorization");
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401, headers: getSecurityHeaders() }
+      );
     }
 
     const token = authHeader.replace("Bearer ", "");
     if (!isValidAdminToken(token)) {
-      return NextResponse.json({ error: "Invalid token" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Invalid token" },
+        { status: 401, headers: getSecurityHeaders() }
+      );
     }
 
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
 
     if (!id) {
-      return NextResponse.json({ error: "Message ID required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Message ID required" },
+        { status: 400, headers: getSecurityHeaders() }
+      );
     }
 
     let messages = readMessages();
     const initialCount = messages.length;
-    messages = messages.filter(msg => msg.id !== id);
-    
+    messages = messages.filter((msg) => msg.id !== id);
+
     if (messages.length === initialCount) {
-      return NextResponse.json({ error: "Message not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Message not found" },
+        { status: 404, headers: getSecurityHeaders() }
+      );
     }
 
     writeMessages(messages);
@@ -218,7 +269,9 @@ export async function DELETE(request: NextRequest) {
     );
   } catch (error) {
     console.error("Messages DELETE error:", error);
-    return NextResponse.json({ error: "Failed to delete message" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to delete message" },
+      { status: 500, headers: getSecurityHeaders() }
+    );
   }
 }
-
