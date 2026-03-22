@@ -14,7 +14,7 @@ interface ContactData {
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [contactData, setContactData] = useState<ContactData | null>(null);
 
   useEffect(() => {
@@ -32,8 +32,27 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
-    // Simulate API call
-    setTimeout(() => setStatus("success"), 1500);
+
+    try {
+      const res = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send message");
+      }
+
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "" }); // Reset form
+    } catch (error) {
+      console.error("Submit error:", error);
+      setStatus("idle");
+      alert("Failed to send message: " + (error as Error).message);
+    }
   };
 
   // Use dynamic data or fallback to defaults
@@ -100,14 +119,26 @@ export default function Contact() {
                 <motion.div 
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  /* Adjusted for light mode success state */
-                  className="h-full flex flex-col justify-center items-center text-center p-12 border border-black/5 bg-zinc-50 rounded-2xl"
+                  exit={{ opacity: 0, y: -20 }}
+                  className="h-full flex flex-col justify-center p-12 md:p-16 border border-black bg-black text-white"
                 >
-                  <div className="w-20 h-20 rounded-full border border-green-600 flex items-center justify-center mb-6">
-                    <div className="w-10 h-10 bg-green-600 rounded-full animate-pulse" />
+                  <div className="text-[10px] font-bold tracking-[0.5em] uppercase opacity-40 mb-8">
+                    Submission / Confirmed
                   </div>
-                  <h3 className="text-4xl font-black tracking-tighter">MESSAGE_RECEIVED</h3>
-                  <p className="text-zinc-500 mt-4 normal-case">I will review your brief and respond within 24 hours.</p>
+
+                  <div className="w-16 h-16 border border-white/20 flex items-center justify-center mb-10">
+                    <div className="w-6 h-6 bg-white" />
+                  </div>
+
+                  <h3 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6 leading-[0.95]">
+                    Message Received
+                  </h3>
+
+                  <div className="w-24 h-[1px] bg-white/20 mb-8" />
+
+                  <p className="text-base md:text-xl text-white/70 font-medium max-w-xl leading-relaxed normal-case">
+                    Your inquiry has been submitted successfully. I will review your brief and respond within 24 hours.
+                  </p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-12">
@@ -185,4 +216,3 @@ export default function Contact() {
     </section>
   );
 }
-

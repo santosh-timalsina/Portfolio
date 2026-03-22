@@ -12,11 +12,13 @@ import {
   ContactData,
   FooterData,
   Settings,
-  Project
+  Project,
+  Message
 } from "@/lib/admin-types";
 
 // Components
 import Sidebar from "@/components/admin/Sidebar";
+import MessagesEditor from "@/components/admin/MessagesEditor";
 import Dashboard from "@/components/admin/Dashboard";
 import HeroEditor from "@/components/admin/HeroEditor";
 import AboutEditor from "@/components/admin/AboutEditor";
@@ -47,6 +49,7 @@ function AdminDashboardContent() {
   const [contactData, setContactData] = useState<ContactData | null>(null);
   const [footerData, setFooterData] = useState<FooterData | null>(null);
   const [projectsData, setProjectsData] = useState<Project[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
 
   // Form states
   const [heroForm, setHeroForm] = useState<HeroData | null>(null);
@@ -93,6 +96,18 @@ function AdminDashboardContent() {
     
     return () => clearTimeout(timeoutId);
   }, [router, isAuthenticated]);
+
+  const loadMessages = async () => {
+    try {
+      const res = await fetch("/api/messages", { headers: getAuthHeaders() });
+      if (res.ok) {
+        const data = await res.json();
+        setMessages(data.messages || []);
+      }
+    } catch (err) {
+      console.error("Failed to load messages:", err);
+    }
+  };
 
   const loadAllData = async () => {
     setLoading(true);
@@ -227,8 +242,13 @@ function AdminDashboardContent() {
   };
 
   // Navigate to different tab  
-  const handleNavigate = (tab: "hero" | "about" | "projects" | "blog" | "contact" | "footer" | "settings") => {
+  const handleNavigate = (
+    tab: "hero" | "about" | "projects" | "blog" | "contact" | "footer" | "settings" | "messages"
+  ) => {
     setActiveTab(tab as TabType);
+    if (tab === "messages") {
+      loadMessages();
+    }
   };
 
   if (loading) {
@@ -352,6 +372,11 @@ function AdminDashboardContent() {
             onClearCache={clearCache}
             clearingCache={clearingCache}
           />
+        )}
+
+        {/* Messages Tab */}
+        {activeTab === "messages" && (
+          <MessagesEditor onMessage={showMessageFn} />
         )}
       </main>
     </div>

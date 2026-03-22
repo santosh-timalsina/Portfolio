@@ -61,7 +61,7 @@ export interface Settings {
   cacheDuration: number;
 }
 
-export type TabType = "dashboard" | "hero" | "about" | "contact" | "footer" | "settings" | "blog" | "projects";
+export type TabType = "dashboard" | "hero" | "about" | "contact" | "footer" | "settings" | "blog" | "projects" | "messages";
 
 export interface NavItem {
   id: TabType;

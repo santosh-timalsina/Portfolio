@@ -115,21 +115,6 @@
   },
   "projects": [
     {
-      "id": "2",
-      "title": "POS System",
-      "category": "Architecture & Data",
-      "description": "Analytics dashboard with real-time data visualization, user management, and reporting tools.",
-      "tech": [
-        "React",
-        "D3.js",
-        "Node.js",
-        "MongoDB"
-      ],
-      "link": "#",
-      "featured": true,
-      "image": ""
-    },
-    {
       "id": "3",
       "title": "Invoice Management System",
       "category": "CMS & Performance",
@@ -139,7 +124,7 @@
         "Tailwind CSS",
         "Prisma"
       ],
-      "link": "#",
+      "link": "#https://github.com/santosh-timalsina/InvoiceManagementSystem",
       "featured": false,
       "image": ""
     },
@@ -153,7 +138,7 @@
         "Firebase",
         "Redux"
       ],
-      "link": "#",
+      "link": "#https://github.com/santosh-timalsina/Complaint-Management-System",
       "featured": false,
       "image": ""
     },
